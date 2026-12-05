@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315cf5"><meta name="description" content="Encontre seu ritmo com o Batuque: metrônomo animado com BPM ajustável, compassos, subdivisões e bom humor.">
+  <title>Batuque — seu tempo, seu groove</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header><div><a class="brand" href="./" aria-label="Batuque, início">batuque<span>.</span></a><p>Seu tempo. Seu groove.</p></div><button id="help" class="help"><span aria-hidden="true">ⓘ</span> Como usar</button></header>
+  <main>
+    <section class="stage" aria-label="Visualização da batida">
+      <p class="stage-label" id="stage-label">SINTA A BATIDA</p>
+      <div class="pulse-area" aria-hidden="true"><div class="rings"><i></i><i></i><i></i><i></i><span class="orb"></span></div><div id="wave"></div><strong id="beat-word">TUM!</strong><span id="spark">✦</span></div>
+      <div id="beats" class="beats" aria-label="Tempos do compasso"></div>
+      <p id="joke" class="joke">O solo é seu. A pontualidade é nossa.</p>
+    </section>
+    <section class="controls" aria-labelledby="control-title">
+      <h1 id="control-title">Encontre seu ritmo</h1>
+      <div class="tempo"><button class="round" id="minus" aria-label="Diminuir um BPM">−</button><div><input id="bpm" aria-label="Batidas por minuto" type="number" min="30" max="240" value="100" inputmode="numeric"><label for="bpm">BPM</label></div><button class="round" id="plus" aria-label="Aumentar um BPM">+</button></div>
+      <div class="range-wrap"><input id="tempo-slider" aria-label="Ajustar andamento" type="range" min="30" max="240" value="100"><div class="range-labels"><span>30</span><span>240</span></div></div>
+      <button id="tap" class="tap"><span aria-hidden="true">◎</span> <span id="tap-text">Marcar no toque</span></button>
+      <div class="settings-row"><label>Compasso<select id="meter"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="5">5/4</option><option value="7">7/4</option></select></label><fieldset><legend>Subdivisão</legend><div class="segments"><label><input type="radio" name="division" value="1" checked><span>1x</span></label><label><input type="radio" name="division" value="2"><span>2x</span></label><label><input type="radio" name="division" value="3"><span>3x</span></label></div></fieldset></div>
+      <label class="sound-label">Som<select id="sound"><option value="wood">Madeira</option><option value="digital">Digital</option><option value="bell">Sininho</option></select></label>
+      <div class="volume"><label for="volume">Volume</label><div><button id="mute" aria-label="Silenciar" aria-pressed="false">♫</button><input id="volume" type="range" min="0" max="100" value="65" aria-label="Volume"><output id="volume-value" for="volume">65%</output></div></div>
+      <button id="play" class="play"><span id="play-icon" aria-hidden="true">▶</span> <span id="play-text">Começar</span></button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer><span><kbd>Espaço</kbd> tocar/pausar</span><span><kbd>←</kbd> <kbd>→</kbd> ajustar BPM</span><span><kbd>T</kbd> marcar tempo</span></footer>
+  <dialog id="help-dialog"><button id="close-help" aria-label="Fechar instruções" class="close">×</button><h2>Um, dois… bora!</h2><p>Escolha o andamento em <strong>BPM</strong> e aperte <strong>Começar</strong>. A primeira batida de cada compasso tem um som mais agudo e fica laranja.</p><p><strong>Marcar no toque:</strong> toque pelo menos duas vezes no ritmo que você quer. A média dos últimos toques define o andamento.</p><p><strong>Subdivisão:</strong> 1x toca uma vez por tempo; 2x divide em duas partes; 3x, em três partes iguais.</p><p>Quer só o visual? Zere o volume. Para manter o ritmo estável, deixe esta página visível: o metrônomo pausa ao sair dela. As animações respeitam a preferência de movimento reduzido do aparelho.</p><p class="help-joke">Errar uma nota faz parte. Culpar o metrônomo também.</p><button id="got-it" class="play">Vamos nessa</button></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
