@@ -1,5 +1,7 @@
 # Batuque — metrônomo com bom humor
 
+**Site no GitHub Pages:** [Abrir Batuque](https://leoportogtr86.github.io/batuque-metronomo/)
+
 Um metrônomo musical animado, com pulsação visual e bom humor.
 
 ## Como rodar localmente
